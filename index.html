@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Llum a la cara</title>
+<style>
+  html,body{margin:0;height:100%;background:#020203;overflow:hidden}
+  #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#05060a}
+  #stage > *{position:absolute;left:0;top:0}
+  svg{width:1920px;height:1080px;display:block}
+  #grain{width:1000px;height:580px;opacity:.05;pointer-events:none;transform-origin:0 0}
+  #vig,#veil{width:1920px;height:1080px;pointer-events:none}
+  #vig{background:radial-gradient(ellipse 72% 78% at 50% 48%,transparent 42%,rgba(0,0,0,.86) 100%)}
+  #veil{background:#020203}
+</style>
+</head>
+<body>
+<div id="stage">
+<svg id="sv" viewBox="0 0 1920 1080">
+  <defs>
+    <filter id="fBg" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="fWall" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="90"/></filter>
+    <filter id="fSpill" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="38"/></filter>
+    <filter id="fPhone" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="fSoft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="fMed" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <filter id="fTiny" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="0.9"/></filter>
+
+    <!-- la llum de la pantalla: ve de baix a la dreta, d'on és el mòbil -->
+    <radialGradient id="gSkin" gradientUnits="userSpaceOnUse" cx="1120" cy="880" r="820">
+      <stop offset="0" stop-color="#cbd9f5" stop-opacity="1"/>
+      <stop offset=".36" stop-color="#a9bbe0" stop-opacity=".9"/>
+      <stop offset=".6" stop-color="#7f91ba" stop-opacity=".52"/>
+      <stop offset=".84" stop-color="#4f5c80" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#4f5c80" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gCloth" gradientUnits="userSpaceOnUse" cx="1120" cy="880" r="760">
+      <stop offset="0" stop-color="#8a9cc6" stop-opacity=".55"/>
+      <stop offset=".45" stop-color="#5d6d94" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#3a4566" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gShade" gradientUnits="userSpaceOnUse" cx="918" cy="505" r="205"
+      gradientTransform="translate(918 505) scale(1 1.4) translate(-918 -505)">
+      <stop offset="0" stop-color="#05060a" stop-opacity="0"/>
+      <stop offset=".6" stop-color="#05060a" stop-opacity="0"/>
+      <stop offset="1" stop-color="#05060a" stop-opacity=".78"/>
+    </radialGradient>
+    <linearGradient id="gHair" gradientUnits="userSpaceOnUse" x1="860" y1="220" x2="1040" y2="470">
+      <stop offset="0" stop-color="#06070a"/><stop offset=".7" stop-color="#0d0f16"/><stop offset="1" stop-color="#1e2536"/>
+    </linearGradient>
+    <linearGradient id="gSclera" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3c4459"/><stop offset=".55" stop-color="#7d89a6"/><stop offset="1" stop-color="#b3bfda"/>
+    </linearGradient>
+    <radialGradient id="gIris" cx=".55" cy=".78" r=".75">
+      <stop offset="0" stop-color="#6d5848"/><stop offset=".55" stop-color="#30251f"/><stop offset="1" stop-color="#0f0c0b"/>
+    </radialGradient>
+    <linearGradient id="gPhone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1d25"/><stop offset="1" stop-color="#08090c"/>
+    </linearGradient>
+    <linearGradient id="gLid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0a0f" stop-opacity=".95"/><stop offset=".45" stop-color="#0a0a0f" stop-opacity=".35"/><stop offset="1" stop-color="#0a0a0f" stop-opacity="0"/>
+    </linearGradient>
+
+    <path id="facePath" d="M900,282 C990,282 1052,340 1058,430 C1062,500 1050,560 1030,610 C1005,665 955,705 900,708
+      C845,705 795,665 770,610 C750,560 738,500 742,430 C748,340 810,282 900,282 Z"/>
+    <path id="neckPath" d="M842,640 C845,700 840,760 830,812 L972,812 C962,760 956,700 958,640 Z"/>
+    <path id="clothPath" d="M240,1080 C250,975 330,905 470,872 C590,846 720,826 836,800 C862,836 938,836 964,800
+      C1080,826 1210,846 1330,872 C1470,905 1550,975 1560,1080 Z"/>
+    <clipPath id="cFace"><use href="#facePath"/></clipPath>
+    <clipPath id="cEyeL"><path id="eyeShapeL"/></clipPath>
+    <clipPath id="cEyeR"><path id="eyeShapeR"/></clipPath>
+  </defs>
+
+  <!-- fons: paret fosca, llums de carrer desenfocades -->
+  <rect width="1920" height="1080" fill="#05060a"/>
+  <ellipse id="wall" cx="1140" cy="560" rx="620" ry="460" fill="#1b2540" filter="url(#fWall)"/>
+  <g id="bokeh" filter="url(#fBg)"></g>
+
+  <!-- espatlles i dessuadora -->
+  <g id="shoulders">
+    <use href="#clothPath" fill="#0d0f15"/>
+    <use href="#clothPath" fill="url(#gCloth)" class="lit"/>
+    <path d="M700,812 C720,740 800,712 846,724 C870,760 930,760 954,724 C1000,712 1080,740 1100,812
+      C1050,790 990,800 966,826 C940,850 860,850 834,826 C810,800 750,790 700,812 Z" fill="#0d0f15"/>
+    <path d="M700,812 C720,740 800,712 846,724 C870,760 930,760 954,724 C1000,712 1080,740 1100,812
+      C1050,790 990,800 966,826 C940,850 860,850 834,826 C810,800 750,790 700,812 Z" fill="url(#gCloth)" class="lit" opacity=".8"/>
+    <g stroke-linecap="round" class="lit">
+      <path d="M874,838 Q868,900 862,962" stroke="#8796bb" stroke-width="5" fill="none"/>
+      <path d="M926,838 Q934,900 942,962" stroke="#9aa9cd" stroke-width="5" fill="none"/>
+      <rect x="855" y="958" width="14" height="30" rx="4" fill="#8796bb"/>
+      <rect x="935" y="958" width="14" height="30" rx="4" fill="#9aa9cd"/>
+    </g>
+  </g>
+
+  <!-- cap -->
+  <g id="head">
+    <use href="#neckPath" fill="#1f1c25"/>
+    <use href="#neckPath" fill="url(#gSkin)" class="lit" opacity=".38"/>
+    <ellipse cx="900" cy="662" rx="78" ry="30" fill="#05060a" opacity=".7" filter="url(#fSoft)"/>
+    <rect x="830" y="640" width="40" height="175" fill="#05060a" opacity=".35" filter="url(#fSoft)"/>
+    <g>
+      <ellipse cx="744" cy="494" rx="20" ry="40" fill="#1f1c25"/>
+      <ellipse cx="1056" cy="494" rx="20" ry="40" fill="#1f1c25"/>
+      <ellipse cx="744" cy="494" rx="20" ry="40" fill="url(#gSkin)" class="lit"/>
+      <ellipse cx="1056" cy="494" rx="20" ry="40" fill="url(#gSkin)" class="lit"/>
+    </g>
+    <use href="#facePath" fill="#231f2a"/>
+    <use href="#facePath" fill="url(#gSkin)" class="lit"/>
+    <use href="#facePath" fill="url(#gShade)"/>
+
+    <!-- volum: conques dels ulls, nas, galtes -->
+    <g clip-path="url(#cFace)">
+      <ellipse cx="826" cy="466" rx="64" ry="34" fill="#0a0a10" opacity=".42" filter="url(#fSoft)"/>
+      <ellipse cx="974" cy="466" rx="64" ry="34" fill="#0a0a10" opacity=".34" filter="url(#fSoft)"/>
+      <path d="M884,470 C878,505 874,535 872,556" stroke="#0a0a10" stroke-width="14" opacity=".35" fill="none" filter="url(#fMed)"/>
+      <ellipse class="lit" cx="1004" cy="560" rx="46" ry="38" fill="#c9d7f3" opacity=".16" filter="url(#fSoft)"/>
+      <ellipse class="lit" cx="912" cy="668" rx="44" ry="20" fill="#c9d7f3" opacity=".14" filter="url(#fSoft)"/>
+      <!-- parpelles inferiors inflades de plorar -->
+      <ellipse id="puffL" cx="826" cy="496" rx="40" ry="11" fill="#7a4a5c" opacity=".22" filter="url(#fMed)"/>
+      <ellipse id="puffR" cx="974" cy="496" rx="40" ry="11" fill="#7a4a5c" opacity=".22" filter="url(#fMed)"/>
+      <ellipse cx="900" cy="572" rx="38" ry="14" fill="#7a4a5c" opacity=".12" filter="url(#fMed)"/>
+    </g>
+
+    <path id="browL" fill="#0e0d12" filter="url(#fTiny)"/>
+    <path id="browR" fill="#0e0d12" filter="url(#fTiny)"/>
+
+    <g id="eyes"></g>
+
+    <!-- nas -->
+    <g>
+      <ellipse class="lit" cx="904" cy="560" rx="26" ry="10" fill="#c3d1ef" opacity=".42" filter="url(#fMed)"/>
+      <path d="M872,546 Q862,562 880,572" stroke="#0b0b10" stroke-width="3" fill="none" opacity=".55" filter="url(#fTiny)"/>
+      <path d="M928,546 Q938,562 920,572" stroke="#0b0b10" stroke-width="3" fill="none" opacity=".4" filter="url(#fTiny)"/>
+      <ellipse cx="887" cy="566" rx="8" ry="4.2" fill="#08080c" transform="rotate(14 887 566)"/>
+      <ellipse cx="913" cy="566" rx="8" ry="4.2" fill="#08080c" transform="rotate(-14 913 566)"/>
+    </g>
+
+    <!-- boca -->
+    <path id="lipUp" fill="#3b2a3a" opacity=".55" filter="url(#fTiny)"/>
+    <path id="lipLow" class="lit" fill="#a59ab9" opacity=".3" filter="url(#fTiny)"/>
+    <path id="mouth" fill="#0d080b"/>
+    <ellipse id="lipShine" class="lit" cx="910" cy="652" rx="14" ry="3" fill="#dfe8ff" opacity=".35" filter="url(#fTiny)"/>
+
+    <g id="tears"></g>
+
+    <!-- cabell -->
+    <path fill="url(#gHair)" d="M738,480 C712,400 718,300 790,248 C840,212 930,200 990,222 C1060,248 1092,330 1078,420
+      C1074,450 1068,470 1062,488 C1058,450 1050,420 1036,398 Q1030,380 1018,372
+      Q1012,398 996,412 Q990,384 970,366 Q968,396 948,414 Q942,382 920,368 Q918,400 896,416
+      Q888,384 866,370 Q862,398 842,412 Q834,382 812,370 Q806,396 786,406 Q780,384 768,376
+      Q752,400 748,430 Q744,456 738,480 Z"/>
+    <path class="lit" d="M1036,398 Q1030,380 1018,372 Q1012,398 996,412" stroke="#5b6a90" stroke-width="2" fill="none" opacity=".5" filter="url(#fTiny)"/>
+    <path class="lit" d="M1062,488 C1058,450 1050,420 1036,398" stroke="#6d7da5" stroke-width="2.5" fill="none" opacity=".5" filter="url(#fTiny)"/>
+  </g>
+
+  <!-- el mòbil en primer pla, desenfocat -->
+  <g id="phone">
+    <rect id="spill" x="-200" y="-330" width="400" height="700" rx="60" fill="#a8c0ff" filter="url(#fSpill)"/>
+    <g filter="url(#fPhone)">
+      <ellipse cx="-188" cy="150" rx="42" ry="118" fill="#1d1a22"/>
+      <ellipse cx="188" cy="110" rx="42" ry="118" fill="#1d1a22"/>
+      <rect x="-170" y="-300" width="340" height="640" rx="48" fill="#0c0d11"/>
+      <rect x="-160" y="-290" width="60" height="620" rx="40" fill="#1a1d26" opacity=".6"/>
+      <rect id="edge" x="-170" y="-300" width="340" height="640" rx="48" fill="none" stroke="#9fb6ea" stroke-width="3"/>
+      <rect x="-142" y="-272" width="112" height="112" rx="28" fill="#111217" stroke="#2c3140" stroke-width="2"/>
+      <circle cx="-112" cy="-242" r="21" fill="#07080b" stroke="#353b4c" stroke-width="3"/>
+      <circle cx="-112" cy="-190" r="21" fill="#07080b" stroke="#353b4c" stroke-width="3"/>
+      <circle cx="-64" cy="-242" r="7" fill="#2a2e38"/>
+      <g fill="#221e27" stroke="#5c6a8e" stroke-opacity=".35" stroke-width="2">
+        <rect x="-196" y="40" width="130" height="46" rx="22"/>
+        <rect x="-196" y="94" width="138" height="46" rx="22"/>
+        <rect x="-196" y="148" width="128" height="46" rx="22"/>
+        <rect x="70" y="0" width="128" height="46" rx="22"/>
+        <rect x="62" y="54" width="136" height="46" rx="22"/>
+        <rect x="74" y="108" width="124" height="46" rx="22"/>
+      </g>
+    </g>
+  </g>
+  <!-- quan la pantalla s'apaga, tot cau a la foscor -->
+  <rect id="dark" width="1920" height="1080" fill="#030305" opacity="0"/>
+</svg>
+<canvas id="grain" width="1000" height="580"></canvas>
+<div id="vig"></div>
+<div id="veil"></div>
+</div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const stage = $('stage');
+const LOOP = 30, OFF = 27.2;
+
+let seed = 5;
+const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed);
+  x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
+const cl = (v,a=0,b=1) => Math.max(a, Math.min(b, v));
+const sm = u => { u = cl(u); return u*u*(3-2*u); };
+const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const set = (e, attrs) => { for (const k in attrs) e.setAttribute(k, attrs[k]); };
+
+function fit(){
+  const k = Math.min(innerWidth/1920, innerHeight/1080);
+  stage.style.transform = `translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`;
+}
+addEventListener('resize', fit); fit();
+
+/* ---------- gra de pel·lícula ---------- */
+const grain = $('grain');
+{
+  const g = grain.getContext('2d'), img = g.createImageData(1000, 580);
+  for (let i = 0; i < img.data.length; i += 4){ const v = rnd()*255; img.data[i] = img.data[i+1] = img.data[i+2] = v; img.data[i+3] = 255; }
+  g.putImageData(img, 0, 0);
+}
+
+/* ---------- bokeh ---------- */
+const BOKEH = [[230,180,38,'#ffcf8a',.14],[330,260,24,'#ffd9a0',.1],[160,330,30,'#86a8ff',.12],
+  [420,140,20,'#ffcf8a',.09],[520,300,34,'#7d9cf0',.08],[260,470,22,'#ffcf8a',.07],[1620,210,30,'#7d9cf0',.06]];
+const bokehEls = BOKEH.map(([x,y,r,c,o]) => mk('circle', {cx:x, cy:y, r, fill:c, opacity:o}, $('bokeh')));
+
+/* ---------- ulls ---------- */
+function eyePath(cx, cy, s){
+  const ox = cx + s*44, oy = cy + 6, ix = cx - s*42, iy = cy - 1;
+  return { d: `M${ox},${oy} C${cx+s*26},${cy-19} ${cx-s*22},${cy-21} ${ix},${iy} C${cx-s*20},${cy+15} ${cx+s*24},${cy+16} ${ox},${oy} Z`,
+           up: `M${ox},${oy} C${cx+s*26},${cy-19} ${cx-s*22},${cy-21} ${ix},${iy}`,
+           lo: `M${ix},${iy} C${cx-s*20},${cy+15} ${cx+s*24},${cy+16} ${ox},${oy}`,
+           crease: `M${cx+s*40},${cy-8} C${cx+s*20},${cy-30} ${cx-s*20},${cy-32} ${cx-s*40},${cy-14}` };
+}
+const EYES = [{cx:826, cy:472, s:-1, clip:'cEyeL', shape:'eyeShapeL'}, {cx:974, cy:472, s:1, clip:'cEyeR', shape:'eyeShapeR'}];
+for (const E of EYES){
+  const p = eyePath(E.cx, E.cy, E.s);
+  $(E.shape).setAttribute('d', p.d);
+  const root = mk('g', {}, $('eyes'));
+  mk('path', {d: p.crease, stroke:'#09090d', 'stroke-width':2.5, fill:'none', opacity:.6, filter:'url(#fTiny)'}, root);
+  E.blinkG = mk('g', {}, root);
+  const inner = mk('g', {'clip-path':`url(#${E.clip})`}, E.blinkG);
+  mk('rect', {x:E.cx-50, y:E.cy-24, width:100, height:44, fill:'url(#gSclera)'}, inner);
+  const ix = E.cx + 5, iy = E.cy + 6;     // mira avall, cap al mòbil
+  mk('circle', {cx:ix, cy:iy, r:16.5, fill:'url(#gIris)'}, inner);
+  mk('circle', {cx:ix, cy:iy, r:6.5, fill:'#050506'}, inner);
+  // reflex de la pantalla del mòbil a l'ull
+  E.refl = mk('rect', {x:ix+3, y:iy+3, width:8, height:6, rx:1.5, fill:'#eef4ff'}, inner);
+  E.refl2 = mk('circle', {cx:ix-7, cy:iy-4, r:2, fill:'#dfe8ff', opacity:.5}, inner);
+  // aigua acumulada a la parpella inferior
+  E.pool = mk('path', {d: p.lo, stroke:'#cfdcff', 'stroke-width':5, fill:'none', opacity:.18, filter:'url(#fTiny)'}, inner);
+  mk('rect', {x:E.cx-50, y:E.cy-24, width:100, height:22, fill:'url(#gLid)'}, inner);
+  // sense la llum del mòbil, l'ull també queda a les fosques
+  E.dark = mk('rect', {x:E.cx-50, y:E.cy-24, width:100, height:44, fill:'#06060a', opacity:0}, inner);
+  mk('path', {d: p.up, stroke:'#060608', 'stroke-width':4.5, fill:'none', 'stroke-linecap':'round'}, E.blinkG);
+  E.wet = mk('path', {d: p.lo, stroke:'#e3ecff', 'stroke-width':1.8, fill:'none', opacity:.6, filter:'url(#fTiny)'}, root);
+}
+
+/* ---------- llàgrimes ---------- */
+const TEAR_PATHS = {
+  '-1:0': 'M820,488 C818,526 811,565 807,600 C804,632 810,662 824,684',
+  '-1:1': 'M858,484 C864,516 862,550 852,585 C843,618 838,656 846,696',
+  '1:0':  'M980,488 C982,526 989,565 993,600 C996,632 990,662 976,684',
+  '1:1':  'M942,484 C936,516 938,550 948,585 C957,618 962,656 954,696',
+};
+const TEARS = [[1.6,-1,0],[4.4,1,0],[7.2,-1,1],[9.9,1,1],[12.4,-1,0],[15.1,1,0],[17.8,-1,1],[20.3,1,1],[22.9,-1,0],[25.0,1,0]];
+const tearLayer = $('tears');
+let tears = [];
+function makeTear(t0, s, v){
+  const d = TEAR_PATHS[`${s}:${v}`];
+  const g = mk('g', {}, tearLayer);
+  const base = mk('path', {d, stroke:'#b9cbf0', 'stroke-width':5, fill:'none', 'stroke-linecap':'round', opacity:.22, filter:'url(#fTiny)'}, g);
+  const hi = mk('path', {d, stroke:'#f2f6ff', 'stroke-width':1.5, fill:'none', 'stroke-linecap':'round', opacity:.75,
+    transform:`translate(${s>0?-1.4:1.4},-0.5)`}, g);
+  const drop = mk('g', {}, g);
+  const body = mk('ellipse', {rx:4.6, ry:6.2, fill:'#a9bde6', opacity:.6}, drop);
+  const spec = mk('circle', {r:1.9, fill:'#ffffff', opacity:.95}, drop);
+  const len = base.getTotalLength();
+  return {t0, s, g, base, hi, drop, body, spec, len, path: base};
+}
+
+/* ---------- calendari ---------- */
+const MSG = [3.2, 8.4, 12.6, 16.0, 19.8, 23.4];
+const SOB = [4.0, 6.3, 9.1, 11.0, 13.5, 15.3, 17.1, 20.6, 22.3, 24.4, 26.0];
+const BLINK = [2.5, 5.4, 7.6, 10.3, 14.2, 18.5, 21.2, 25.1];
+
+let t, ti;
+function reset(){
+  t = 0; ti = 0; tears.forEach(x => x.g.remove()); tears = [];
+}
+reset();
+
+const lit = [...document.querySelectorAll('.lit')].map(e => [e, +(e.getAttribute('opacity') ?? 1)]);
+const gSkin = $('gSkin'), gCloth = $('gCloth');
+
+function step(dt){
+  t += dt;
+  if (t >= LOOP) reset();
+  while (ti < TEARS.length && t >= TEARS[ti][0]){ tears.push(makeTear(...TEARS[ti])); ti++; }
+
+  // sanglots, missatges, parpelleigs
+  let sob = 0, flash = 0, shake = 0, blink = 0;
+  for (const s of SOB){ const a = t - s; if (a >= 0 && a < 1.6) sob = Math.max(sob, a < .16 ? a/.16 : Math.exp(-(a-.16)*2.6)); }
+  for (const m of MSG){ const a = t - m; if (a >= 0 && a < 2){ flash = Math.max(flash, Math.exp(-a*3));
+    if (a < .45) shake += Math.sin(a*120)*5*(1 - a/.45); } }
+  for (const b of BLINK){ const a = t - b; if (a >= 0 && a < .24) blink = Math.max(blink, Math.sin(Math.PI*a/.24)); }
+  blink = Math.max(blink, sob*0.55);
+
+  // llum: la pantalla parpelleja una mica i s'apaga al final
+  const off = sm((t - OFF)/0.7);
+  const L = ((0.84 + 0.03*Math.sin(t*1.7) + 0.02*Math.sin(t*5.3+1)) + 0.22*flash) * (1 - off*0.95);
+  for (const [e, o] of lit) e.setAttribute('opacity', o*L);
+  $('dark').setAttribute('opacity', off*0.78);
+
+  // cos: respiració entretallada
+  const br = Math.sin(t*2.0)*2.2 + Math.sin(t*14)*0.7*sob;
+  const hy = -sob*7 + br, hx = Math.sin(t*0.5)*3, tilt = Math.sin(t*0.37)*0.8 - sob*0.9;
+  $('head').setAttribute('transform', `translate(${hx},${hy}) rotate(${tilt} 900 780)`);
+  $('shoulders').setAttribute('transform', `translate(0,${-sob*9 + br*0.8})`);
+
+  // mòbil
+  const px = 1235 + shake, py = 965 - sob*4 + br*0.5 + Math.sin(t*0.8)*3;
+  $('phone').setAttribute('transform', `translate(${px},${py}) rotate(-7)`);
+  $('spill').setAttribute('opacity', 0.5*L);
+  $('edge').setAttribute('opacity', 0.5*L);
+  for (const g of [gSkin, gCloth]){ g.setAttribute('cx', px - 115); g.setAttribute('cy', py - 85); }
+  $('wall').setAttribute('opacity', 0.5*L);
+  bokehEls.forEach((b, i) => b.setAttribute('opacity', BOKEH[i][4]*(0.75 + 0.25*Math.sin(t*0.6 + i*1.7))));
+
+  // celles: s'aixequen per dins quan plora
+  const r = 0.55 + 0.9*sob + 0.15*Math.sin(t*0.9);
+  for (const s of [-1, 1]){
+    const ox = 900 + s*128, ix = 900 + s*24, mx = 900 + s*80;
+    $(s < 0 ? 'browL' : 'browR').setAttribute('d',
+      `M${ox},446 Q${mx},${427 - r*3} ${ix},${419 - r*9} L${ix + s*2},${430 - r*7} Q${mx},${437 - r*2} ${ox},448 Z`);
+  }
+
+  // ulls
+  for (const E of EYES){
+    const sy = 1 - blink*0.92, pivot = E.cy + 9;
+    E.blinkG.setAttribute('transform', `translate(0,${pivot*(1-sy)}) scale(1,${sy})`);
+    E.refl.setAttribute('opacity', 0.9*L*(0.8 + 0.2*flash));
+    E.refl.setAttribute('width', 8 + 2*flash);
+    E.wet.setAttribute('opacity', (0.45 + 0.35*Math.min(1, t/8))*L);
+    E.pool.setAttribute('opacity', 0.2*L);
+    E.dark.setAttribute('opacity', cl(1 - L/0.6)*0.85);
+  }
+
+  // boca: tremola, s'obre amb els sanglots
+  const o = 0.2 + 0.7*sob + 0.07*Math.sin(t*7.3)*(0.3 + sob);
+  const dd = 9 + 4*sob, w = 38 + 6*sob, yc = 630;
+  const yb = yc + 8 + 13*o;
+  $('mouth').setAttribute('d', `M${900-w},${yc+dd} Q${900-w/2},${yc-4} 900,${yc-2} Q${900+w/2},${yc-4} ${900+w},${yc+dd}
+    Q${900+w/2},${yb-2} 900,${yb} Q${900-w/2},${yb-2} ${900-w},${yc+dd} Z`);
+  $('lipUp').setAttribute('d', `M${900-w-5},${yc+dd} Q${900-w/2},${yc-15} 900,${yc-11} Q${900+w/2},${yc-15} ${900+w+5},${yc+dd}
+    Q${900+w/2},${yc-4} 900,${yc-2} Q${900-w/2},${yc-4} ${900-w-5},${yc+dd} Z`);
+  $('lipLow').setAttribute('d', `M${900-w},${yc+dd} Q${900-w/2},${yb-2} 900,${yb} Q${900+w/2},${yb-2} ${900+w},${yc+dd}
+    Q${900+w/2},${yb+16} 900,${yb+18} Q${900-w/2},${yb+16} ${900-w},${yc+dd} Z`);
+  $('lipShine').setAttribute('cy', yb + 9);
+
+  // llàgrimes
+  for (const T of tears){
+    const a = t - T.t0;
+    const FORM = 0.8, ROLL = 3.1;
+    let p, rs = 1, dropOp = 1, fx = 0, fy = 0;
+    if (a < FORM){ p = 0; rs = sm(a/FORM); }
+    else if (a < FORM + ROLL){
+      const u = (a - FORM)/ROLL, ue = u*u*(3-2*u)*0.45 + u*0.55;
+      p = cl(ue + 0.025*Math.sin(20*u)*(1-u));
+    } else {
+      p = 1; const f = a - FORM - ROLL; fy = 0.5*1100*f*f; dropOp = 1 - cl(f/0.45);
+    }
+    const pt = T.path.getPointAtLength(T.len*p);
+    T.drop.setAttribute('transform', `translate(${pt.x + fx},${pt.y + fy}) scale(${rs})`);
+    T.body.setAttribute('opacity', 0.6*dropOp*L);
+    T.spec.setAttribute('opacity', 0.95*dropOp*L);
+    set(T.spec, {cx: -T.s*1.6 + 1, cy: -2});
+    const dash = `${T.len*p} ${T.len + 20}`;
+    T.base.setAttribute('stroke-dasharray', dash); T.hi.setAttribute('stroke-dasharray', dash);
+    const dry = a > FORM + ROLL ? 1 - 0.45*cl((a - FORM - ROLL)/4) : 1;
+    T.base.setAttribute('opacity', 0.24*dry*L); T.hi.setAttribute('opacity', 0.7*dry*L);
+  }
+
+  // gra i fosos
+  grain.style.transform = `translate(${-Math.floor(rnd()*70)}px,${-Math.floor(rnd()*70)}px) scale(2)`;
+  const vo = t < 1.6 ? 1 - t/1.6 : t > LOOP - 1.4 ? (t - (LOOP - 1.4))/1.3 : 0;
+  $('veil').style.opacity = sm(vo);
+}
+
+/* ---------- arrencada ---------- */
+const qs = new URLSearchParams(location.search);
+const jump = parseFloat(qs.get('t'));
+if (jump > 0){ const target = Math.min(jump, LOOP - 0.1); while (t < target) step(1/30); }
+if (qs.has('render')){ window.__LOOP = LOOP; window.__step = dt => step(dt); }
+else {
+  let last = performance.now();
+  const frame = now => { step(Math.min(0.05, (now - last)/1000)); last = now; requestAnimationFrame(frame); };
+  requestAnimationFrame(t0 => { last = t0; requestAnimationFrame(frame); });
+}
+})();
+</script>
+</body>
+</html>
