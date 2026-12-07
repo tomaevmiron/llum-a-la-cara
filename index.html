@@ -5,69 +5,71 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Llum a la cara</title>
 <style>
-  html,body{margin:0;height:100%;background:#020203;overflow:hidden}
-  #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#05060a}
+  html,body{margin:0;height:100%;background:#1c1430;overflow:hidden}
+  #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#3d8ea0}
   #stage > *{position:absolute;left:0;top:0}
   svg{width:1920px;height:1080px;display:block}
-  #grain{width:1000px;height:580px;opacity:.05;pointer-events:none;transform-origin:0 0}
+  #grain{width:1000px;height:580px;opacity:.035;pointer-events:none;transform-origin:0 0}
   #vig,#veil,#bubbles{width:1920px;height:1080px;pointer-events:none}
+  #vig{background:radial-gradient(ellipse 78% 82% at 50% 48%,transparent 52%,rgba(28,16,52,.42) 100%)}
+  #veil{background:#1c1430}
   #bubbles{font-family:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif}
-  .b,.w{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform,opacity;opacity:0;color:#eef1f8;
-    background:rgba(22,26,38,.9);border:1px solid rgba(255,255,255,.08);
-    box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 46px rgba(130,170,255,.1)}
+  .b,.w{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform,opacity;opacity:0;color:#1d1f2a;
+    background:#fff;box-shadow:0 16px 40px rgba(30,20,70,.32)}
   .b{padding:13px 22px 15px;border-radius:24px 24px 24px 6px;font-size:28px;line-height:1.3}
-  .b .s{font-size:15px;font-weight:600;color:#e27b8d;letter-spacing:.03em;margin-bottom:2px}
-  .b.sys{background:rgba(40,20,26,.92);border-color:rgba(226,123,141,.28);font-size:23px;color:#f1c7cf;border-radius:14px}
-  .w{padding:7px 15px 9px;border-radius:16px 16px 16px 4px;font-size:22px;color:#d6dbe8}
-  #vig{background:radial-gradient(ellipse 74% 80% at 50% 48%,transparent 45%,rgba(0,0,0,.78) 100%)}
-  #veil{background:#020203}
+  .b .s{font-size:15px;font-weight:700;color:#e0435f;letter-spacing:.03em;margin-bottom:2px}
+  .b.pos .s{color:#17a37a}
+  .b.sys{background:#ffe2e7;color:#b3263c;font-size:23px;border-radius:14px;box-shadow:0 16px 40px rgba(120,20,40,.3)}
+  .w{padding:7px 15px 9px;border-radius:16px 16px 16px 4px;font-size:22px;color:#2a2c38}
 </style>
 </head>
 <body>
 <div id="stage">
 <svg id="sv" viewBox="0 0 1920 1080">
   <defs>
-    <filter id="fBg" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="16"/></filter>
-    <filter id="fWall" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="90"/></filter>
-    <filter id="fSpill" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="38"/></filter>
+    <filter id="fBg" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="fGlow" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="fHuge" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="80"/></filter>
+    <filter id="fSpill" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="34"/></filter>
     <filter id="fPhone" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="6"/></filter>
-    <filter id="fSoft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
-    <filter id="fMed" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.5"/></filter>
-    <filter id="fTiny" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="0.9"/></filter>
+    <filter id="fSoft" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="fMed" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <filter id="fTiny" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0.9"/></filter>
 
-    <!-- la llum de la pantalla: ve de baix a la dreta, d'on és el mòbil -->
-    <radialGradient id="gSkin" gradientUnits="userSpaceOnUse" cx="1120" cy="880" r="820">
-      <stop offset="0" stop-color="#cbd9f5" stop-opacity="1"/>
-      <stop offset=".36" stop-color="#a9bbe0" stop-opacity=".9"/>
-      <stop offset=".6" stop-color="#7f91ba" stop-opacity=".52"/>
-      <stop offset=".84" stop-color="#4f5c80" stop-opacity=".16"/>
-      <stop offset="1" stop-color="#4f5c80" stop-opacity="0"/>
+    <!-- habitació -->
+    <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7d93"/><stop offset="1" stop-color="#58aab3"/></linearGradient>
+    <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a6ad8"/><stop offset=".5" stop-color="#ff7fa0"/><stop offset="1" stop-color="#ffb76b"/>
+    </linearGradient>
+
+    <!-- llum: làmpada càlida per l'esquerra, pantalla freda per baix a la dreta -->
+    <radialGradient id="gKey" gradientUnits="userSpaceOnUse" cx="560" cy="300" r="760">
+      <stop offset="0" stop-color="#ffdcbc" stop-opacity=".8"/><stop offset=".5" stop-color="#ffc79e" stop-opacity=".38"/><stop offset="1" stop-color="#ffc79e" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="gCloth" gradientUnits="userSpaceOnUse" cx="1120" cy="880" r="760">
-      <stop offset="0" stop-color="#8a9cc6" stop-opacity=".55"/>
-      <stop offset=".45" stop-color="#5d6d94" stop-opacity=".2"/>
-      <stop offset="1" stop-color="#3a4566" stop-opacity="0"/>
+    <radialGradient id="gScreen" gradientUnits="userSpaceOnUse" cx="1120" cy="880" r="620">
+      <stop offset="0" stop-color="#eef3ff" stop-opacity=".6"/><stop offset=".5" stop-color="#e2eaff" stop-opacity=".22"/><stop offset="1" stop-color="#e2eaff" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="gShade" gradientUnits="userSpaceOnUse" cx="918" cy="505" r="205"
-      gradientTransform="translate(918 505) scale(1 1.4) translate(-918 -505)">
-      <stop offset="0" stop-color="#05060a" stop-opacity="0"/>
-      <stop offset=".6" stop-color="#05060a" stop-opacity="0"/>
-      <stop offset="1" stop-color="#05060a" stop-opacity=".78"/>
+    <radialGradient id="gShade" gradientUnits="userSpaceOnUse" cx="905" cy="505" r="205"
+      gradientTransform="translate(905 505) scale(1 1.4) translate(-905 -505)">
+      <stop offset="0" stop-color="#5a2a22" stop-opacity="0"/><stop offset=".62" stop-color="#5a2a22" stop-opacity="0"/><stop offset="1" stop-color="#5a2a22" stop-opacity=".5"/>
     </radialGradient>
-    <linearGradient id="gHair" gradientUnits="userSpaceOnUse" x1="860" y1="220" x2="1040" y2="470">
-      <stop offset="0" stop-color="#06070a"/><stop offset=".7" stop-color="#0d0f16"/><stop offset="1" stop-color="#1e2536"/>
+    <linearGradient id="gSide" gradientUnits="userSpaceOnUse" x1="880" y1="0" x2="1065" y2="0">
+      <stop offset="0" stop-color="#5a2a22" stop-opacity="0"/><stop offset="1" stop-color="#5a2a22" stop-opacity=".32"/>
+    </linearGradient>
+    <radialGradient id="gHairHi" gradientUnits="userSpaceOnUse" cx="790" cy="260" r="280">
+      <stop offset="0" stop-color="#8a5636" stop-opacity=".85"/><stop offset="1" stop-color="#8a5636" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gClothShade" gradientUnits="userSpaceOnUse" x1="760" y1="0" x2="1560" y2="0">
+      <stop offset="0" stop-color="#a8641a" stop-opacity="0"/><stop offset="1" stop-color="#a8641a" stop-opacity=".55"/>
     </linearGradient>
     <linearGradient id="gSclera" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3c4459"/><stop offset=".55" stop-color="#7d89a6"/><stop offset="1" stop-color="#b3bfda"/>
+      <stop offset="0" stop-color="#cdbfb6"/><stop offset=".5" stop-color="#f3ede8"/><stop offset="1" stop-color="#fbf8f5"/>
     </linearGradient>
-    <radialGradient id="gIris" cx=".55" cy=".78" r=".75">
-      <stop offset="0" stop-color="#6d5848"/><stop offset=".55" stop-color="#30251f"/><stop offset="1" stop-color="#0f0c0b"/>
+    <radialGradient id="gIris" cx=".5" cy=".7" r=".72">
+      <stop offset="0" stop-color="#a8743f"/><stop offset=".55" stop-color="#6a4022"/><stop offset="1" stop-color="#2e1a0f"/>
     </radialGradient>
-    <linearGradient id="gPhone" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1b1d25"/><stop offset="1" stop-color="#08090c"/>
-    </linearGradient>
     <linearGradient id="gLid" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0a0a0f" stop-opacity=".95"/><stop offset=".45" stop-color="#0a0a0f" stop-opacity=".35"/><stop offset="1" stop-color="#0a0a0f" stop-opacity="0"/>
+      <stop offset="0" stop-color="#5a2a22" stop-opacity=".55"/><stop offset="1" stop-color="#5a2a22" stop-opacity="0"/>
     </linearGradient>
 
     <path id="facePath" d="M900,282 C990,282 1052,340 1058,430 C1062,500 1050,560 1030,610 C1005,665 955,705 900,708
@@ -75,118 +77,162 @@
     <path id="neckPath" d="M842,640 C845,700 840,760 830,812 L972,812 C962,760 956,700 958,640 Z"/>
     <path id="clothPath" d="M240,1080 C250,975 330,905 470,872 C590,846 720,826 836,800 C862,836 938,836 964,800
       C1080,826 1210,846 1330,872 C1470,905 1550,975 1560,1080 Z"/>
+    <path id="collarPath" d="M700,812 C720,740 800,712 846,724 C870,760 930,760 954,724 C1000,712 1080,740 1100,812
+      C1050,790 990,800 966,826 C940,850 860,850 834,826 C810,800 750,790 700,812 Z"/>
+    <path id="hairPath" d="M738,480 C712,400 718,300 790,248 C840,212 930,200 990,222 C1060,248 1092,330 1078,420
+      C1074,450 1068,470 1062,488 C1058,450 1050,420 1036,398 Q1030,380 1018,372
+      Q1012,398 996,412 Q990,384 970,366 Q968,396 948,414 Q942,382 920,368 Q918,400 896,416
+      Q888,384 866,370 Q862,398 842,412 Q834,382 812,370 Q806,396 786,406 Q780,384 768,376
+      Q752,400 748,430 Q744,456 738,480 Z"/>
     <clipPath id="cFace"><use href="#facePath"/></clipPath>
     <clipPath id="cEyeL"><path id="eyeShapeL"/></clipPath>
     <clipPath id="cEyeR"><path id="eyeShapeR"/></clipPath>
+    <clipPath id="cMouth"><path id="mouthClip"/></clipPath>
   </defs>
 
-  <!-- fons: paret fosca, llums de carrer desenfocades -->
-  <rect width="1920" height="1080" fill="#05060a"/>
-  <ellipse id="wall" cx="1140" cy="560" rx="620" ry="460" fill="#1b2540" filter="url(#fWall)"/>
-  <g id="bokeh" filter="url(#fBg)"></g>
+  <!-- fons de l'habitació (desenfocat) -->
+  <g id="room">
+    <g filter="url(#fBg)">
+      <rect width="1920" height="1080" fill="url(#gWall)"/>
+      <!-- finestra amb la posta de sol -->
+      <rect x="110" y="120" width="420" height="520" rx="10" fill="url(#gSky)"/>
+      <g fill="#4b3a86">
+        <rect x="120" y="520" width="70" height="120"/><rect x="185" y="470" width="60" height="170"/>
+        <rect x="240" y="540" width="90" height="100"/><rect x="320" y="490" width="55" height="150"/>
+        <rect x="370" y="555" width="80" height="85"/><rect x="445" y="505" width="75" height="135"/>
+      </g>
+      <circle cx="430" cy="300" r="46" fill="#ffe3a3" opacity=".9"/>
+      <rect x="110" y="120" width="420" height="520" rx="10" fill="none" stroke="#f6f1ea" stroke-width="18"/>
+      <line x1="320" y1="120" x2="320" y2="640" stroke="#f6f1ea" stroke-width="12"/>
+      <!-- pòsters -->
+      <rect x="1440" y="150" width="240" height="320" rx="8" fill="#ffd166"/>
+      <circle cx="1560" cy="270" r="70" fill="#ef6f9a"/>
+      <rect x="1480" y="380" width="160" height="22" rx="11" fill="#3a2f7a"/>
+      <rect x="1720" y="230" width="180" height="250" rx="8" fill="#9b7bf0"/>
+      <polygon points="1810,280 1830,335 1888,338 1842,372 1858,428 1810,396 1762,428 1778,372 1732,338 1790,335" fill="#fff4c2"/>
+      <rect x="1480" y="520" width="120" height="140" rx="6" fill="#ffffff"/><rect x="1492" y="532" width="96" height="96" fill="#7ad3c4"/>
+      <rect x="1625" y="545" width="120" height="140" rx="6" fill="#ffffff" transform="rotate(6 1685 615)"/>
+      <rect x="1637" y="557" width="96" height="96" fill="#ff9f6b" transform="rotate(6 1685 615)"/>
+      <!-- prestatge i planta -->
+      <rect x="1500" y="760" width="420" height="22" rx="6" fill="#2a5f6e"/>
+      <path d="M1700,760 C1660,690 1640,640 1690,600 C1700,650 1712,690 1716,760 Z" fill="#4bb36a"/>
+      <path d="M1716,760 C1740,680 1780,640 1830,640 C1800,690 1760,720 1730,760 Z" fill="#62c97d"/>
+      <path d="M1708,760 C1700,700 1720,620 1760,580 C1750,640 1735,700 1722,760 Z" fill="#3e9b5b"/>
+      <rect x="1680" y="740" width="70" height="50" rx="10" fill="#ff8a5c"/>
+    </g>
+    <!-- llum de la làmpada -->
+    <ellipse id="lamp" cx="300" cy="640" rx="520" ry="420" fill="#ffcf8a" opacity=".35" filter="url(#fHuge)"/>
+    <!-- garlanda de llums -->
+    <path d="M-20,70 Q480,190 960,95 T1940,110" stroke="#2c3e45" stroke-width="3" fill="none" filter="url(#fBg)"/>
+    <g id="bulbs"></g>
+  </g>
 
-  <!-- espatlles i dessuadora -->
+  <!-- espatlles i dessuadora groga -->
   <g id="shoulders">
-    <use href="#clothPath" fill="#0d0f15"/>
-    <use href="#clothPath" fill="url(#gCloth)" class="lit"/>
-    <path d="M700,812 C720,740 800,712 846,724 C870,760 930,760 954,724 C1000,712 1080,740 1100,812
-      C1050,790 990,800 966,826 C940,850 860,850 834,826 C810,800 750,790 700,812 Z" fill="#0d0f15"/>
-    <path d="M700,812 C720,740 800,712 846,724 C870,760 930,760 954,724 C1000,712 1080,740 1100,812
-      C1050,790 990,800 966,826 C940,850 860,850 834,826 C810,800 750,790 700,812 Z" fill="url(#gCloth)" class="lit" opacity=".8"/>
-    <g stroke-linecap="round" class="lit">
-      <path d="M874,838 Q868,900 862,962" stroke="#8796bb" stroke-width="5" fill="none"/>
-      <path d="M926,838 Q934,900 942,962" stroke="#9aa9cd" stroke-width="5" fill="none"/>
-      <rect x="855" y="958" width="14" height="30" rx="4" fill="#8796bb"/>
-      <rect x="935" y="958" width="14" height="30" rx="4" fill="#9aa9cd"/>
+    <use href="#clothPath" fill="#eaa92a"/>
+    <use href="#clothPath" fill="url(#gKey)" opacity=".55"/>
+    <use href="#clothPath" fill="url(#gClothShade)"/>
+    <use href="#clothPath" fill="url(#gScreen)" class="scr"/>
+    <use href="#collarPath" fill="#d38d1c"/>
+    <use href="#collarPath" fill="url(#gKey)" opacity=".4"/>
+    <g stroke-linecap="round">
+      <path d="M874,838 Q868,900 862,962" stroke="#fff6e6" stroke-width="5" fill="none"/>
+      <path d="M926,838 Q934,900 942,962" stroke="#fff6e6" stroke-width="5" fill="none"/>
+      <rect x="855" y="958" width="14" height="30" rx="4" fill="#ef6f9a"/>
+      <rect x="935" y="958" width="14" height="30" rx="4" fill="#ef6f9a"/>
     </g>
   </g>
 
   <!-- cap -->
   <g id="head">
-    <use href="#neckPath" fill="#1f1c25"/>
-    <use href="#neckPath" fill="url(#gSkin)" class="lit" opacity=".38"/>
-    <ellipse cx="900" cy="662" rx="78" ry="30" fill="#05060a" opacity=".7" filter="url(#fSoft)"/>
-    <rect x="830" y="640" width="40" height="175" fill="#05060a" opacity=".35" filter="url(#fSoft)"/>
+    <use href="#neckPath" fill="#b0704f"/>
+    <use href="#neckPath" fill="url(#gScreen)" class="scr" opacity=".6"/>
+    <ellipse cx="900" cy="662" rx="78" ry="30" fill="#5a2a22" opacity=".45" filter="url(#fSoft)"/>
     <g>
-      <ellipse cx="744" cy="494" rx="20" ry="40" fill="#1f1c25"/>
-      <ellipse cx="1056" cy="494" rx="20" ry="40" fill="#1f1c25"/>
-      <ellipse cx="744" cy="494" rx="20" ry="40" fill="url(#gSkin)" class="lit"/>
-      <ellipse cx="1056" cy="494" rx="20" ry="40" fill="url(#gSkin)" class="lit"/>
+      <ellipse cx="744" cy="494" rx="20" ry="40" fill="#c58764"/>
+      <ellipse cx="1056" cy="494" rx="20" ry="40" fill="#b77a58"/>
+      <ellipse cx="744" cy="494" rx="20" ry="40" fill="url(#gKey)"/>
+      <ellipse cx="750" cy="494" rx="8" ry="22" fill="#8a4c38" opacity=".4"/>
+      <ellipse cx="1050" cy="494" rx="8" ry="22" fill="#7a4030" opacity=".4"/>
     </g>
-    <use href="#facePath" fill="#231f2a"/>
-    <use href="#facePath" fill="url(#gSkin)" class="lit"/>
+    <use href="#facePath" fill="#c98a66"/>
+    <use href="#facePath" fill="url(#gKey)"/>
+    <use href="#facePath" fill="url(#gScreen)" class="scr"/>
+    <use href="#facePath" fill="url(#gSide)"/>
     <use href="#facePath" fill="url(#gShade)"/>
 
-    <!-- volum: conques dels ulls, nas, galtes -->
     <g clip-path="url(#cFace)">
-      <ellipse cx="826" cy="466" rx="64" ry="34" fill="#0a0a10" opacity=".42" filter="url(#fSoft)"/>
-      <ellipse cx="974" cy="466" rx="64" ry="34" fill="#0a0a10" opacity=".34" filter="url(#fSoft)"/>
-      <path d="M884,470 C878,505 874,535 872,556" stroke="#0a0a10" stroke-width="14" opacity=".35" fill="none" filter="url(#fMed)"/>
-      <ellipse class="lit" cx="1004" cy="560" rx="46" ry="38" fill="#c9d7f3" opacity=".16" filter="url(#fSoft)"/>
-      <ellipse class="lit" cx="912" cy="668" rx="44" ry="20" fill="#c9d7f3" opacity=".14" filter="url(#fSoft)"/>
-      <!-- parpelles inferiors inflades de plorar -->
-      <ellipse id="puffL" cx="826" cy="496" rx="40" ry="11" fill="#7a4a5c" opacity=".22" filter="url(#fMed)"/>
-      <ellipse id="puffR" cx="974" cy="496" rx="40" ry="11" fill="#7a4a5c" opacity=".22" filter="url(#fMed)"/>
-      <ellipse cx="900" cy="572" rx="38" ry="14" fill="#7a4a5c" opacity=".12" filter="url(#fMed)"/>
+      <ellipse cx="826" cy="466" rx="62" ry="32" fill="#7a3e30" opacity=".2" filter="url(#fSoft)"/>
+      <ellipse cx="974" cy="466" rx="62" ry="32" fill="#7a3e30" opacity=".24" filter="url(#fSoft)"/>
+      <path d="M922,470 C926,505 930,535 932,556" stroke="#7a3e30" stroke-width="14" opacity=".28" fill="none" filter="url(#fMed)"/>
+      <!-- galtes: rosades quan està content, enrogides quan plora -->
+      <ellipse id="blushL" cx="808" cy="566" rx="44" ry="26" fill="#ff7b7b" filter="url(#fSoft)"/>
+      <ellipse id="blushR" cx="992" cy="566" rx="44" ry="26" fill="#ff7b7b" filter="url(#fSoft)"/>
+      <ellipse id="puffL" cx="826" cy="497" rx="40" ry="11" fill="#e2566a" opacity="0" filter="url(#fMed)"/>
+      <ellipse id="puffR" cx="974" cy="497" rx="40" ry="11" fill="#e2566a" opacity="0" filter="url(#fMed)"/>
+      <ellipse id="noseRed" cx="900" cy="560" rx="30" ry="16" fill="#e2566a" opacity="0" filter="url(#fMed)"/>
+      <ellipse cx="884" cy="548" rx="10" ry="14" fill="#ffe1c8" opacity=".45" filter="url(#fMed)"/>
     </g>
 
-    <path id="browL" fill="#0e0d12" filter="url(#fTiny)"/>
-    <path id="browR" fill="#0e0d12" filter="url(#fTiny)"/>
+    <path id="browL" fill="#3a2317" filter="url(#fTiny)"/>
+    <path id="browR" fill="#3a2317" filter="url(#fTiny)"/>
 
     <g id="eyes"></g>
 
     <!-- nas -->
     <g>
-      <ellipse class="lit" cx="904" cy="560" rx="26" ry="10" fill="#c3d1ef" opacity=".42" filter="url(#fMed)"/>
-      <path d="M872,546 Q862,562 880,572" stroke="#0b0b10" stroke-width="3" fill="none" opacity=".55" filter="url(#fTiny)"/>
-      <path d="M928,546 Q938,562 920,572" stroke="#0b0b10" stroke-width="3" fill="none" opacity=".4" filter="url(#fTiny)"/>
-      <ellipse cx="887" cy="566" rx="8" ry="4.2" fill="#08080c" transform="rotate(14 887 566)"/>
-      <ellipse cx="913" cy="566" rx="8" ry="4.2" fill="#08080c" transform="rotate(-14 913 566)"/>
+      <path d="M872,546 Q862,562 880,572" stroke="#7a3e30" stroke-width="3" fill="none" opacity=".45" filter="url(#fTiny)"/>
+      <path d="M928,546 Q938,562 920,572" stroke="#7a3e30" stroke-width="3" fill="none" opacity=".55" filter="url(#fTiny)"/>
+      <ellipse cx="887" cy="566" rx="7.5" ry="4" fill="#5e2d24" transform="rotate(14 887 566)"/>
+      <ellipse cx="913" cy="566" rx="7.5" ry="4" fill="#5e2d24" transform="rotate(-14 913 566)"/>
     </g>
 
     <!-- boca -->
-    <path id="lipUp" fill="#3b2a3a" opacity=".55" filter="url(#fTiny)"/>
-    <path id="lipLow" class="lit" fill="#a59ab9" opacity=".3" filter="url(#fTiny)"/>
-    <path id="mouth" fill="#0d080b"/>
-    <ellipse id="lipShine" class="lit" cx="910" cy="652" rx="14" ry="3" fill="#dfe8ff" opacity=".35" filter="url(#fTiny)"/>
+    <path id="lipUp" fill="#a2554d" opacity=".55" filter="url(#fTiny)"/>
+    <path id="lipLow" fill="#d4786c" opacity=".55" filter="url(#fTiny)"/>
+    <path id="mouth" fill="#6b2329"/>
+    <g clip-path="url(#cMouth)"><rect id="teeth" x="850" y="600" width="100" height="16" fill="#fbf6f0"/></g>
+    <ellipse id="lipShine" cx="910" cy="652" rx="13" ry="3" fill="#ffe9e0" opacity=".5" filter="url(#fTiny)"/>
 
     <g id="tears"></g>
 
     <!-- cabell -->
-    <path fill="url(#gHair)" d="M738,480 C712,400 718,300 790,248 C840,212 930,200 990,222 C1060,248 1092,330 1078,420
-      C1074,450 1068,470 1062,488 C1058,450 1050,420 1036,398 Q1030,380 1018,372
-      Q1012,398 996,412 Q990,384 970,366 Q968,396 948,414 Q942,382 920,368 Q918,400 896,416
-      Q888,384 866,370 Q862,398 842,412 Q834,382 812,370 Q806,396 786,406 Q780,384 768,376
-      Q752,400 748,430 Q744,456 738,480 Z"/>
-    <path class="lit" d="M1036,398 Q1030,380 1018,372 Q1012,398 996,412" stroke="#5b6a90" stroke-width="2" fill="none" opacity=".5" filter="url(#fTiny)"/>
-    <path class="lit" d="M1062,488 C1058,450 1050,420 1036,398" stroke="#6d7da5" stroke-width="2.5" fill="none" opacity=".5" filter="url(#fTiny)"/>
+    <use href="#hairPath" fill="#3a2317"/>
+    <use href="#hairPath" fill="url(#gHairHi)"/>
+    <path d="M1062,488 C1058,450 1050,420 1036,398" stroke="#1f120b" stroke-width="3" fill="none" opacity=".5" filter="url(#fTiny)"/>
   </g>
 
-  <!-- el mòbil en primer pla, desenfocat -->
+  <!-- quan arriben els comentaris, els colors es refreden una mica -->
+  <rect id="cool" width="1920" height="1080" fill="#33427e" opacity="0"/>
+
+  <!-- el mòbil en primer pla (funda lila amb adhesius), desenfocat -->
   <g id="phone">
-    <rect id="spill" x="-200" y="-330" width="400" height="700" rx="60" fill="#a8c0ff" filter="url(#fSpill)"/>
+    <rect id="spill" x="-200" y="-330" width="400" height="700" rx="60" fill="#ffffff" filter="url(#fSpill)"/>
     <g filter="url(#fPhone)">
-      <ellipse cx="-188" cy="150" rx="42" ry="118" fill="#1d1a22"/>
-      <ellipse cx="188" cy="110" rx="42" ry="118" fill="#1d1a22"/>
-      <rect x="-170" y="-300" width="340" height="640" rx="48" fill="#0c0d11"/>
-      <rect x="-160" y="-290" width="60" height="620" rx="40" fill="#1a1d26" opacity=".6"/>
-      <rect id="edge" x="-170" y="-300" width="340" height="640" rx="48" fill="none" stroke="#9fb6ea" stroke-width="3"/>
-      <rect x="-142" y="-272" width="112" height="112" rx="28" fill="#111217" stroke="#2c3140" stroke-width="2"/>
-      <circle cx="-112" cy="-242" r="21" fill="#07080b" stroke="#353b4c" stroke-width="3"/>
-      <circle cx="-112" cy="-190" r="21" fill="#07080b" stroke="#353b4c" stroke-width="3"/>
-      <circle cx="-64" cy="-242" r="7" fill="#2a2e38"/>
-      <g fill="#221e27" stroke="#5c6a8e" stroke-opacity=".35" stroke-width="2">
+      <ellipse cx="-188" cy="150" rx="42" ry="118" fill="#b0704f"/>
+      <ellipse cx="188" cy="110" rx="42" ry="118" fill="#9c6145"/>
+      <rect x="-170" y="-300" width="340" height="640" rx="48" fill="#b39af2"/>
+      <rect x="-170" y="-300" width="340" height="640" rx="48" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="4"/>
+      <rect x="-160" y="-290" width="60" height="620" rx="40" fill="#cdbcf8" opacity=".6"/>
+      <rect x="-142" y="-272" width="112" height="112" rx="28" fill="#2b2540"/>
+      <circle cx="-112" cy="-242" r="21" fill="#0f0c18" stroke="#4a4266" stroke-width="3"/>
+      <circle cx="-112" cy="-190" r="21" fill="#0f0c18" stroke="#4a4266" stroke-width="3"/>
+      <circle cx="-64" cy="-242" r="7" fill="#fff1c2"/>
+      <polygon points="40,-200 54,-162 94,-160 62,-136 74,-98 40,-120 6,-98 18,-136 -14,-160 26,-162" fill="#ffd166"/>
+      <path d="M-40,-40 C-40,-70 0,-70 0,-45 C0,-70 40,-70 40,-40 C40,-10 0,10 0,25 C0,10 -40,-10 -40,-40 Z" fill="#ef6f9a"/>
+      <circle cx="70" cy="40" r="38" fill="#7ad3c4"/>
+      <circle cx="58" cy="30" r="5" fill="#2b2540"/><circle cx="82" cy="30" r="5" fill="#2b2540"/>
+      <path d="M52,50 Q70,66 88,50" stroke="#2b2540" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g fill="#b0704f" stroke="#7a4030" stroke-opacity=".35" stroke-width="2">
         <rect x="-196" y="40" width="130" height="46" rx="22"/>
         <rect x="-196" y="94" width="138" height="46" rx="22"/>
         <rect x="-196" y="148" width="128" height="46" rx="22"/>
-        <rect x="70" y="0" width="128" height="46" rx="22"/>
-        <rect x="62" y="54" width="136" height="46" rx="22"/>
-        <rect x="74" y="108" width="124" height="46" rx="22"/>
+        <rect x="70" y="0" width="128" height="46" rx="22" fill="#9c6145"/>
+        <rect x="62" y="54" width="136" height="46" rx="22" fill="#9c6145"/>
+        <rect x="74" y="108" width="124" height="46" rx="22" fill="#9c6145"/>
       </g>
     </g>
   </g>
-  <!-- quan la pantalla s'apaga, tot cau a la foscor -->
-  <rect id="dark" width="1920" height="1080" fill="#030305" opacity="0"/>
 </svg>
 <div id="vig"></div>
 <div id="bubbles"></div>
@@ -198,17 +244,18 @@
 (() => {
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
-const stage = $('stage');
-const LOOP = 30, OFF = 27.2;
+const stage = $('stage'), bubbles = $('bubbles'), grain = $('grain');
+const LOOP = 30;
 
 let seed = 5;
 const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed);
   x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
 const cl = (v,a=0,b=1) => Math.max(a, Math.min(b, v));
 const sm = u => { u = cl(u); return u*u*(3-2*u); };
+const lerp = (a,b,u) => a + (b-a)*u;
+const eo = u => 1 - (1-cl(u))**3;
 const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
-const set = (e, attrs) => { for (const k in attrs) e.setAttribute(k, attrs[k]); };
 
 function fit(){
   const k = Math.min(innerWidth/1920, innerHeight/1080);
@@ -216,18 +263,26 @@ function fit(){
 }
 addEventListener('resize', fit); fit();
 
-/* ---------- gra de pel·lícula ---------- */
-const grain = $('grain');
+/* ---------- gra ---------- */
 {
   const g = grain.getContext('2d'), img = g.createImageData(1000, 580);
   for (let i = 0; i < img.data.length; i += 4){ const v = rnd()*255; img.data[i] = img.data[i+1] = img.data[i+2] = v; img.data[i+3] = 255; }
   g.putImageData(img, 0, 0);
 }
 
-/* ---------- bokeh ---------- */
-const BOKEH = [[230,180,38,'#ffcf8a',.14],[330,260,24,'#ffd9a0',.1],[160,330,30,'#86a8ff',.12],
-  [420,140,20,'#ffcf8a',.09],[520,300,34,'#7d9cf0',.08],[260,470,22,'#ffcf8a',.07],[1620,210,30,'#7d9cf0',.06]];
-const bokehEls = BOKEH.map(([x,y,r,c,o]) => mk('circle', {cx:x, cy:y, r, fill:c, opacity:o}, $('bokeh')));
+/* ---------- garlanda ---------- */
+const BULB_COLORS = ['#ffd166', '#ff8fab', '#7ee0d4', '#ffb26b', '#b9a2ff'];
+const bulbs = [];
+{
+  const wire = mk('path', {d: 'M-20,70 Q480,190 960,95 T1940,110', visibility: 'hidden'}, $('bulbs'));
+  const len = wire.getTotalLength();
+  for (let i = 0, k = 0; i < len; i += 95, k++){
+    const p = wire.getPointAtLength(i), c = BULB_COLORS[k % BULB_COLORS.length];
+    const halo = mk('circle', {cx: p.x, cy: p.y + 14, r: 30, fill: c, opacity: .45, filter: 'url(#fGlow)'}, $('bulbs'));
+    const core = mk('circle', {cx: p.x, cy: p.y + 14, r: 9, fill: c, filter: 'url(#fTiny)'}, $('bulbs'));
+    bulbs.push({halo, core, ph: rnd()*6.28});
+  }
+}
 
 /* ---------- ulls ---------- */
 function eyePath(cx, cy, s){
@@ -242,23 +297,19 @@ for (const E of EYES){
   const p = eyePath(E.cx, E.cy, E.s);
   $(E.shape).setAttribute('d', p.d);
   const root = mk('g', {}, $('eyes'));
-  mk('path', {d: p.crease, stroke:'#09090d', 'stroke-width':2.5, fill:'none', opacity:.6, filter:'url(#fTiny)'}, root);
+  mk('path', {d: p.crease, stroke:'#6b3428', 'stroke-width':2.5, fill:'none', opacity:.55, filter:'url(#fTiny)'}, root);
   E.blinkG = mk('g', {}, root);
   const inner = mk('g', {'clip-path':`url(#${E.clip})`}, E.blinkG);
   mk('rect', {x:E.cx-50, y:E.cy-24, width:100, height:44, fill:'url(#gSclera)'}, inner);
-  const ix = E.cx + 5, iy = E.cy + 6;     // mira avall, cap al mòbil
-  mk('circle', {cx:ix, cy:iy, r:16.5, fill:'url(#gIris)'}, inner);
-  mk('circle', {cx:ix, cy:iy, r:6.5, fill:'#050506'}, inner);
-  // reflex de la pantalla del mòbil a l'ull
-  E.refl = mk('rect', {x:ix+3, y:iy+3, width:8, height:6, rx:1.5, fill:'#eef4ff'}, inner);
-  E.refl2 = mk('circle', {cx:ix-7, cy:iy-4, r:2, fill:'#dfe8ff', opacity:.5}, inner);
-  // aigua acumulada a la parpella inferior
-  E.pool = mk('path', {d: p.lo, stroke:'#cfdcff', 'stroke-width':5, fill:'none', opacity:.18, filter:'url(#fTiny)'}, inner);
-  mk('rect', {x:E.cx-50, y:E.cy-24, width:100, height:22, fill:'url(#gLid)'}, inner);
-  // sense la llum del mòbil, l'ull també queda a les fosques
-  E.dark = mk('rect', {x:E.cx-50, y:E.cy-24, width:100, height:44, fill:'#06060a', opacity:0}, inner);
-  mk('path', {d: p.up, stroke:'#060608', 'stroke-width':4.5, fill:'none', 'stroke-linecap':'round'}, E.blinkG);
-  E.wet = mk('path', {d: p.lo, stroke:'#e3ecff', 'stroke-width':1.8, fill:'none', opacity:.6, filter:'url(#fTiny)'}, root);
+  const ix = E.cx + 2, iy = E.cy + 5;              // mira avall, cap al mòbil
+  mk('circle', {cx:ix, cy:iy, r:17, fill:'url(#gIris)'}, inner);
+  mk('circle', {cx:ix, cy:iy, r:7, fill:'#120a06'}, inner);
+  mk('circle', {cx:ix-6, cy:iy-6, r:4.2, fill:'#ffffff', opacity:.95}, inner);
+  E.refl = mk('rect', {x:ix+4, y:iy+4, width:7, height:5, rx:1.5, fill:'#ffffff', opacity:.8}, inner);
+  E.pool = mk('path', {d: p.lo, stroke:'#ffffff', 'stroke-width':5, fill:'none', opacity:0, filter:'url(#fTiny)'}, inner);
+  mk('rect', {x:E.cx-50, y:E.cy-24, width:100, height:18, fill:'url(#gLid)'}, inner);
+  mk('path', {d: p.up, stroke:'#24140d', 'stroke-width':4.5, fill:'none', 'stroke-linecap':'round'}, E.blinkG);
+  E.wet = mk('path', {d: p.lo, stroke:'#ffffff', 'stroke-width':1.8, fill:'none', opacity:0, filter:'url(#fTiny)'}, root);
 }
 
 /* ---------- llàgrimes ---------- */
@@ -268,43 +319,43 @@ const TEAR_PATHS = {
   '1:0':  'M980,488 C982,526 989,565 993,600 C996,632 990,662 976,684',
   '1:1':  'M942,484 C936,516 938,550 948,585 C957,618 962,656 954,696',
 };
-const TEARS = [[1.6,-1,0],[4.4,1,0],[7.2,-1,1],[9.9,1,1],[12.4,-1,0],[15.1,1,0],[17.8,-1,1],[20.3,1,1],[22.9,-1,0],[25.0,1,0]];
-const tearLayer = $('tears');
+const TEARS = [[9.0,-1,0],[10.6,1,0],[12.1,-1,1],[13.3,1,1],[14.7,-1,0],[15.9,1,0],[17.2,-1,1],[18.4,1,1],
+  [19.6,-1,0],[20.8,1,0],[22.1,-1,1],[23.3,1,1],[24.6,-1,0],[25.8,1,0],[27.0,-1,1]];
 let tears = [];
 function makeTear(t0, s, v){
   const d = TEAR_PATHS[`${s}:${v}`];
-  const g = mk('g', {}, tearLayer);
-  const base = mk('path', {d, stroke:'#b9cbf0', 'stroke-width':5, fill:'none', 'stroke-linecap':'round', opacity:.22, filter:'url(#fTiny)'}, g);
-  const hi = mk('path', {d, stroke:'#f2f6ff', 'stroke-width':1.5, fill:'none', 'stroke-linecap':'round', opacity:.75,
+  const g = mk('g', {}, $('tears'));
+  const base = mk('path', {d, stroke:'#ffffff', 'stroke-width':5, fill:'none', 'stroke-linecap':'round', opacity:.3, filter:'url(#fTiny)'}, g);
+  const hi = mk('path', {d, stroke:'#ffffff', 'stroke-width':1.6, fill:'none', 'stroke-linecap':'round', opacity:.9,
     transform:`translate(${s>0?-1.4:1.4},-0.5)`}, g);
   const drop = mk('g', {}, g);
-  const body = mk('ellipse', {rx:4.6, ry:6.2, fill:'#a9bde6', opacity:.6}, drop);
-  const spec = mk('circle', {r:1.9, fill:'#ffffff', opacity:.95}, drop);
-  const len = base.getTotalLength();
-  return {t0, s, g, base, hi, drop, body, spec, len, path: base};
+  const body = mk('ellipse', {rx:4.8, ry:6.4, fill:'#dbeeff', opacity:.75}, drop);
+  const spec = mk('circle', {r:2, cx: s>0 ? -1 : 1, cy:-2, fill:'#ffffff'}, drop);
+  return {t0, s, g, base, hi, drop, body, spec, len: base.getTotalLength(), path: base};
 }
 
-/* ---------- calendari ---------- */
+/* ---------- missatges ---------- */
 const MSGS = [
-  {t: 2.0,  s:'Grup 3r B · Marc', m:'Hem vist la teva foto 😂😂',        x:1390, y:300},
-  {t: 4.4,  s:'anònim',           m:'Quin ridícul…',                     x:470,  y:330},
-  {t: 6.6,  s:'Grup 3r B · Júlia',m:'No cal que vinguis a la festa',     x:1450, y:470},
-  {t: 8.6,  s:'usuari_desconegut',m:'Tothom parla de tu',                x:450,  y:520},
-  {t:10.4,  s:'anònim',           m:'Fas vergonya',                      x:1300, y:150},
-  {t:12.1,  s:'+34 6•• ••• •••',  m:'Saps què diuen de tu?',             x:520,  y:170},
-  {t:13.7,  s:'anònim',           m:'Ningú et suporta',                  x:1580, y:620},
-  {t:15.2,  sys:true,             m:'T\'han eliminat del grup «3r B»',  x:440,  y:700},
-  {t:16.6,  s:'usuari_desconegut',m:'Ja té 300 visualitzacions 👀',      x:900,  y:110},
-  {t:17.9,  s:'anònim',           m:'Millor queda\'t a casa demà',       x:1650, y:820},
-  {t:19.1,  s:'Grup 3r B · Júlia',m:'jajajajajaja',                      x:360,  y:880},
-  {t:20.2,  s:'anònim',           m:'Ets un zero',                       x:650,  y:935},
+  {t: 1.3,  s:'Laia', pos:true,    m:'Quina foto més xula! 😍',          x:1390, y:300},
+  {t: 3.6,  s:'Grup 3r B · Marc', m:'Hem vist la teva foto 😂😂',        x:470,  y:330},
+  {t: 5.6,  s:'anònim',           m:'Quin ridícul…',                     x:1450, y:470},
+  {t: 7.4,  s:'Grup 3r B · Júlia',m:'No cal que vinguis a la festa',     x:450,  y:520},
+  {t: 9.1,  s:'usuari_desconegut',m:'Tothom parla de tu',                x:1300, y:150},
+  {t:10.6,  s:'anònim',           m:'Fas vergonya',                      x:520,  y:170},
+  {t:12.0,  s:'+34 6•• ••• •••',  m:'Saps què diuen de tu?',             x:1580, y:620},
+  {t:13.4,  s:'anònim',           m:'Ningú et suporta',                  x:420,  y:700},
+  {t:14.8,  sys:true,             m:'T\'han eliminat del grup «3r B»',   x:900,  y:110},
+  {t:16.1,  s:'usuari_desconegut',m:'Ja té 300 visualitzacions 👀',      x:1640, y:820},
+  {t:17.3,  s:'anònim',           m:'Millor queda\'t a casa demà',       x:420,  y:880},
+  {t:18.5,  s:'Grup 3r B · Júlia',m:'jajajajajaja',                      x:1500, y:380},
+  {t:19.6,  s:'anònim',           m:'Ets un zero',                       x:650,  y:935},
 ];
 const WORDS = ['😂','jajaja','patètic','😂😂😂','🤡','fora','lol','ningú et vol','vergonya','👀','jaja',
   'ridícul','zero','🤮','fora del grup','jajajaja','quin fàstic','😂','pringat','👎','ja ja ja','🤡🤡','qui et vol?','😂'];
 const BURST = [];
 {
-  let tt = 21.2, gap = 0.44, i = 0;
-  while (tt < 26.9){
+  let tt = 20.6, gap = 0.44, i = 0;
+  while (tt < 26.4){
     let x, y;
     do { x = 140 + rnd()*1640; y = 70 + rnd()*940; }
     while ((x > 660 && x < 1140 && y > 170 && y < 770) || (x > 990 && x < 1480 && y > 600));
@@ -312,149 +363,156 @@ const BURST = [];
     tt += gap; gap = Math.max(0.12, gap*0.92);
   }
 }
-// cada missatge fa vibrar el mòbil; els principals pesen més que l'allau final
-const EV = [...MSGS.map(m => [m.t, 1]), ...BURST.map(b => [b.t, 0.4])];
-const SOB = [2.7, 5.0, 7.2, 9.2, 11.0, 13.0, 14.4, 16.0, 17.4, 19.0, 20.8, 22.5, 24.2, 25.6, 26.6];
-const BLINK = [2.5, 5.4, 7.6, 10.3, 14.2, 18.5, 21.2, 25.1];
+// cada comentari fa mal: la tristesa s'acumula
+const EV = [...MSGS.map(m => [m.t, m.pos ? 0 : 1]), ...BURST.map(b => [b.t, 0.35])];
+const SOB = [12.6, 14.1, 15.4, 16.7, 17.9, 19.0, 20.1, 21.2, 22.3, 23.4, 24.5, 25.6, 26.6, 27.6, 28.6];
+const BLINK = [2.4, 6.2, 8.3, 11.3, 14.4, 18.8, 22.8, 27.2];
 
-const lerp = (a,b,u) => a + (b-a)*u;
-const eo = u => 1 - (1-cl(u))**3;
-const bubbles = $('bubbles');
 let t, ti, mi, bi, items, depth;
 function reset(){
   t = 0; ti = 0; mi = 0; bi = 0; items = []; depth = 0;
   tears.forEach(x => x.g.remove()); tears = [];
   bubbles.innerHTML = '';
 }
+reset();
+
 function spawn(def, small, ox, oy){
   const el = document.createElement('div');
   if (small){ el.className = 'w'; el.textContent = def.m; depth += 0.28; }
   else {
-    el.className = def.sys ? 'b sys' : 'b';
+    el.className = def.sys ? 'b sys' : def.pos ? 'b pos' : 'b';
     el.innerHTML = def.sys ? def.m : `<div class="s">${def.s}</div>${def.m}`;
     depth += 1;
   }
   bubbles.appendChild(el);
-  // trajectòria corba que esquiva la cara: per sota la barbeta cap a l'esquerra, per la dreta cap amunt
+  // trajectòria corba que esquiva la cara
   const cx = def.x < 760 ? 800 : def.x < 1140 ? 1460 : (ox + def.x)/2;
   const cy = def.x < 760 ? 1080 : def.x < 1140 ? 250 : (oy + def.y)/2;
   items.push({el, born: t, x0: ox, y0: oy, cx, cy, x1: def.x, y1: def.y, d0: depth, ph: rnd()*6.28});
 }
-reset();
 
-const lit = [...document.querySelectorAll('.lit')].map(e => [e, +(e.getAttribute('opacity') ?? 1)]);
-const gSkin = $('gSkin'), gCloth = $('gCloth');
+const scr = [...document.querySelectorAll('.scr')].map(e => [e, +(e.getAttribute('opacity') ?? 1)]);
+const gScreen = $('gScreen');
 
 function step(dt){
   t += dt;
   if (t >= LOOP) reset();
   while (ti < TEARS.length && t >= TEARS[ti][0]){ tears.push(makeTear(...TEARS[ti])); ti++; }
 
-  // sanglots, missatges, parpelleigs
-  let sob = 0, flash = 0, shake = 0, blink = 0;
+  // tristesa acumulada, sanglots, ensurts
+  let S = 0, flash = 0, shake = 0, flinch = 0, joy = 0;
+  for (const [m, k] of EV){
+    const a = t - m; if (a < 0) continue;
+    S += (k === 1 ? 0.085 : k*0.03) * sm(a/0.9);
+    if (a < 2){ flash = Math.max(flash, (k || 0.6)*Math.exp(-a*3));
+      if (a < .45) shake += Math.sin(a*120)*5*(k || 0.6)*(1 - a/.45);
+      if (k === 1) flinch = Math.max(flinch, Math.exp(-a*5)); }
+  }
+  { const a = t - MSGS[0].t; if (a >= 0) joy = sm(a/0.5) * (1 - sm((t - 3.9)/1.2)); }   // el primer missatge és bonic
+  S = cl(S);
+  const H = 1 - S;
+  let sob = 0, blink = 0;
   for (const s of SOB){ const a = t - s; if (a >= 0 && a < 1.6) sob = Math.max(sob, a < .16 ? a/.16 : Math.exp(-(a-.16)*2.6)); }
-  let flinch = 0;
-  for (const [m, k] of EV){ const a = t - m; if (a >= 0 && a < 2){ flash = Math.max(flash, k*Math.exp(-a*3));
-    if (a < .45) shake += Math.sin(a*120)*5*k*(1 - a/.45);
-    if (k === 1) flinch = Math.max(flinch, Math.exp(-a*5)); } }
   for (const b of BLINK){ const a = t - b; if (a >= 0 && a < .24) blink = Math.max(blink, Math.sin(Math.PI*a/.24)); }
-  blink = Math.max(blink, sob*0.55, flinch*0.6);
+  blink = Math.max(blink, sob*0.55, flinch*0.6*sm(S*4));
 
-  // llum: la pantalla parpelleja una mica i s'apaga al final
-  const off = sm((t - OFF)/0.7);
-  const L = ((0.84 + 0.03*Math.sin(t*1.7) + 0.02*Math.sin(t*5.3+1)) + 0.22*flash) * (1 - off*0.95);
-  for (const [e, o] of lit) e.setAttribute('opacity', o*L);
-  $('dark').setAttribute('opacity', off*0.78);
+  // colors: la llum càlida es refreda una mica, però l'habitació segueix tenint color
+  $('cool').setAttribute('opacity', 0.2*S);
+  $('lamp').setAttribute('opacity', 0.35*(1 - 0.3*S));
+  bulbs.forEach(b => { const tw = 0.8 + 0.2*Math.sin(t*1.6 + b.ph);
+    b.halo.setAttribute('opacity', 0.45*tw*(1 - 0.35*S)); b.core.setAttribute('opacity', (0.95*tw)*(1 - 0.25*S)); });
+  const L = 0.75 + 0.05*Math.sin(t*1.7) + 0.35*flash;
+  for (const [e, o] of scr) e.setAttribute('opacity', o*L);
 
-  // cos: respiració entretallada
+  // cos: content balanceja el cap; trist, respira entretallat
   const br = Math.sin(t*2.0)*2.2 + Math.sin(t*14)*0.7*sob;
-  const hy = -sob*7 + br - flinch*5, hx = Math.sin(t*0.5)*3 - flinch*4, tilt = Math.sin(t*0.37)*0.8 - sob*0.9;
+  const bob = Math.sin(t*3.1)*2.5*H*H;
+  const hy = -sob*7 + br + bob - flinch*5, hx = Math.sin(t*0.5)*3 - flinch*4;
+  const tilt = Math.sin(t*0.37)*0.8 + 2.2*H*H*Math.sin(t*1.2) - sob*0.9;
   $('head').setAttribute('transform', `translate(${hx},${hy}) rotate(${tilt} 900 780)`);
-  $('shoulders').setAttribute('transform', `translate(0,${-sob*9 + br*0.8})`);
+  $('shoulders').setAttribute('transform', `translate(0,${-sob*9 + br*0.8 + bob*0.4})`);
 
   // mòbil
   const px = 1235 + shake, py = 965 - sob*4 + br*0.5 + Math.sin(t*0.8)*3;
   $('phone').setAttribute('transform', `translate(${px},${py}) rotate(-7)`);
+  $('spill').setAttribute('opacity', 0.28 + 0.3*flash);
+  gScreen.setAttribute('cx', px - 115); gScreen.setAttribute('cy', py - 85);
 
-  // els missatges surten de la llum de la pantalla i viatgen fins a la cara
-  while (mi < MSGS.length && t >= MSGS[mi].t){ spawn(MSGS[mi++], false, px - 70 + rnd()*90, py - 300); }
-  while (bi < BURST.length && t >= BURST[bi].t){ spawn(BURST[bi++], true, px - 90 + rnd()*120, py - 290); }
-  for (const b of items){
-    const a = t - b.born, p = eo(a/0.95);
-    const d = depth - b.d0;                                  // com més missatges arriben, més enrere queden
-    const q = 1 - p;
-    const x = q*q*b.x0 + 2*q*p*b.cx + p*p*b.x1 + Math.sin(t*0.35 + b.ph)*7;
-    const y = q*q*b.y0 + 2*q*p*b.cy + p*p*b.y1 + Math.cos(t*0.3 + b.ph)*5;
-    const sc = lerp(1.35, 1, p) * (1 - Math.min(0.32, d*0.035));
-    const op = cl(a/0.3) * Math.max(0.2, 1 - d*0.1) * (1 - off);
-    const bl = (1 - p)*7 + Math.min(4, d*0.45) + off*4;    // primer pla desenfocat → nítid al pla de la cara
-    b.el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) scale(${sc})`;
-    b.el.style.opacity = op;
-    b.el.style.filter = bl > 0.05 ? `blur(${bl.toFixed(2)}px)` : 'none';
-  }
-  $('spill').setAttribute('opacity', 0.5*L);
-  $('edge').setAttribute('opacity', 0.5*L);
-  for (const g of [gSkin, gCloth]){ g.setAttribute('cx', px - 115); g.setAttribute('cy', py - 85); }
-  $('wall').setAttribute('opacity', 0.5*L);
-  bokehEls.forEach((b, i) => b.setAttribute('opacity', BOKEH[i][4]*(0.75 + 0.25*Math.sin(t*0.6 + i*1.7))));
-
-  // celles: s'aixequen per dins quan plora
-  const r = 0.55 + 0.9*sob + 0.15*Math.sin(t*0.9);
+  // celles: relaxades → aixecades per dins
+  const r = sob*0.9;
   for (const s of [-1, 1]){
     const ox = 900 + s*128, ix = 900 + s*24, mx = 900 + s*80;
+    const iy = lerp(434, 416 - r*8, S) - joy*4, oy = lerp(438, 446, S) - joy*3, my = lerp(422, 430 - r*2, S) - joy*4;
     $(s < 0 ? 'browL' : 'browR').setAttribute('d',
-      `M${ox},446 Q${mx},${427 - r*3} ${ix},${419 - r*9} L${ix + s*2},${430 - r*7} Q${mx},${437 - r*2} ${ox},448 Z`);
+      `M${ox},${oy} Q${mx},${my} ${ix},${iy} L${ix + s*2},${iy + 10} Q${mx},${my + 10} ${ox},${oy + 2} Z`);
   }
 
-  // ulls
+  // ulls: somriuen (una mica tancats), després s'omplen d'aigua
+  const wet = sm((S - 0.25)/0.35);
   for (const E of EYES){
-    const sy = 1 - blink*0.92, pivot = E.cy + 9;
+    const sy = (1 - blink*0.92) * (1 - 0.05*H*H - 0.04*joy), pivot = E.cy + 9;
     E.blinkG.setAttribute('transform', `translate(0,${pivot*(1-sy)}) scale(1,${sy})`);
-    E.refl.setAttribute('opacity', 0.9*L*(0.8 + 0.2*flash));
-    E.refl.setAttribute('width', 8 + 2*flash);
-    E.wet.setAttribute('opacity', (0.45 + 0.35*Math.min(1, t/8))*L);
-    E.pool.setAttribute('opacity', 0.2*L);
-    E.dark.setAttribute('opacity', cl(1 - L/0.6)*0.85);
+    E.refl.setAttribute('opacity', 0.55 + 0.4*flash);
+    E.wet.setAttribute('opacity', 0.75*wet);
+    E.pool.setAttribute('opacity', 0.35*wet);
   }
+  $('blushL').setAttribute('opacity', 0.28*H + 0.12 + 0.1*joy); $('blushR').setAttribute('opacity', 0.28*H + 0.12 + 0.1*joy);
+  $('puffL').setAttribute('opacity', 0.4*wet); $('puffR').setAttribute('opacity', 0.4*wet);
+  $('noseRed').setAttribute('opacity', 0.3*wet);
 
-  // boca: tremola, s'obre amb els sanglots
-  const o = 0.2 + 0.7*sob + 0.07*Math.sin(t*7.3)*(0.3 + sob);
-  const dd = 9 + 4*sob, w = 38 + 6*sob, yc = 630;
-  const yb = yc + 8 + 13*o;
-  $('mouth').setAttribute('d', `M${900-w},${yc+dd} Q${900-w/2},${yc-4} 900,${yc-2} Q${900+w/2},${yc-4} ${900+w},${yc+dd}
-    Q${900+w/2},${yb-2} 900,${yb} Q${900-w/2},${yb-2} ${900-w},${yc+dd} Z`);
-  $('lipUp').setAttribute('d', `M${900-w-5},${yc+dd} Q${900-w/2},${yc-15} 900,${yc-11} Q${900+w/2},${yc-15} ${900+w+5},${yc+dd}
-    Q${900+w/2},${yc-4} 900,${yc-2} Q${900-w/2},${yc-4} ${900-w-5},${yc+dd} Z`);
+  // boca: somriure → boca tancada → plor
+  const smile = sm((0.38 - S)/0.38) + 0.3*joy;
+  const cry = sm((S - 0.5)/0.5);
+  const o = 0.42*smile + 0.22*cry + 0.7*sob*cry + 0.06*Math.sin(t*7.3)*cry;
+  const dd = lerp(-13, 10, S) - 4*joy + 3*sob, w = lerp(48, 40, S) + 6*sob + 4*joy, yc = 630;
+  const yb = yc + 4 + 18*o;
+  const md = `M${900-w},${yc+dd} Q${900-w/2},${yc-3} 900,${yc-1} Q${900+w/2},${yc-3} ${900+w},${yc+dd}
+    Q${900+w/2},${yb-2} 900,${yb} Q${900-w/2},${yb-2} ${900-w},${yc+dd} Z`;
+  $('mouth').setAttribute('d', md); $('mouthClip').setAttribute('d', md);
+  $('teeth').setAttribute('y', yc - 4); $('teeth').setAttribute('opacity', cl(smile*1.2));
+  $('lipUp').setAttribute('d', `M${900-w-5},${yc+dd} Q${900-w/2},${yc-14} 900,${yc-10} Q${900+w/2},${yc-14} ${900+w+5},${yc+dd}
+    Q${900+w/2},${yc-3} 900,${yc-1} Q${900-w/2},${yc-3} ${900-w-5},${yc+dd} Z`);
   $('lipLow').setAttribute('d', `M${900-w},${yc+dd} Q${900-w/2},${yb-2} 900,${yb} Q${900+w/2},${yb-2} ${900+w},${yc+dd}
-    Q${900+w/2},${yb+16} 900,${yb+18} Q${900-w/2},${yb+16} ${900-w},${yc+dd} Z`);
+    Q${900+w/2},${yb+15} 900,${yb+17} Q${900-w/2},${yb+15} ${900-w},${yc+dd} Z`);
   $('lipShine').setAttribute('cy', yb + 9);
 
   // llàgrimes
   for (const T of tears){
-    const a = t - T.t0;
-    const FORM = 0.8, ROLL = 3.1;
-    let p, rs = 1, dropOp = 1, fx = 0, fy = 0;
+    const a = t - T.t0, FORM = 0.8, ROLL = 3.1;
+    let p, rs = 1, dropOp = 1, fy = 0;
     if (a < FORM){ p = 0; rs = sm(a/FORM); }
     else if (a < FORM + ROLL){
       const u = (a - FORM)/ROLL, ue = u*u*(3-2*u)*0.45 + u*0.55;
       p = cl(ue + 0.025*Math.sin(20*u)*(1-u));
-    } else {
-      p = 1; const f = a - FORM - ROLL; fy = 0.5*1100*f*f; dropOp = 1 - cl(f/0.45);
-    }
+    } else { p = 1; const f = a - FORM - ROLL; fy = 0.5*1100*f*f; dropOp = 1 - cl(f/0.45); }
     const pt = T.path.getPointAtLength(T.len*p);
-    T.drop.setAttribute('transform', `translate(${pt.x + fx},${pt.y + fy}) scale(${rs})`);
-    T.body.setAttribute('opacity', 0.6*dropOp*L);
-    T.spec.setAttribute('opacity', 0.95*dropOp*L);
-    set(T.spec, {cx: -T.s*1.6 + 1, cy: -2});
+    T.drop.setAttribute('transform', `translate(${pt.x},${pt.y + fy}) scale(${rs})`);
+    T.body.setAttribute('opacity', 0.75*dropOp); T.spec.setAttribute('opacity', dropOp);
     const dash = `${T.len*p} ${T.len + 20}`;
     T.base.setAttribute('stroke-dasharray', dash); T.hi.setAttribute('stroke-dasharray', dash);
     const dry = a > FORM + ROLL ? 1 - 0.45*cl((a - FORM - ROLL)/4) : 1;
-    T.base.setAttribute('opacity', 0.24*dry*L); T.hi.setAttribute('opacity', 0.7*dry*L);
+    T.base.setAttribute('opacity', 0.3*dry); T.hi.setAttribute('opacity', 0.85*dry);
   }
 
-  // gra i fosos
+  // missatges: surten de la pantalla i volen fins al costat de la cara
+  while (mi < MSGS.length && t >= MSGS[mi].t){ spawn(MSGS[mi++], false, px - 70 + rnd()*90, py - 300); }
+  while (bi < BURST.length && t >= BURST[bi].t){ spawn(BURST[bi++], true, px - 90 + rnd()*120, py - 290); }
+  const fadeEnd = sm((t - 27.4)/1.4);
+  for (const b of items){
+    const a = t - b.born, p = eo(a/0.95), q = 1 - p;
+    const d = depth - b.d0;
+    const x = q*q*b.x0 + 2*q*p*b.cx + p*p*b.x1 + Math.sin(t*0.35 + b.ph)*7;
+    const y = q*q*b.y0 + 2*q*p*b.cy + p*p*b.y1 + Math.cos(t*0.3 + b.ph)*5;
+    const sc = lerp(1.35, 1, p) * (1 - Math.min(0.32, d*0.035));
+    const op = cl(a/0.3) * Math.max(0.3, 1 - d*0.09) * (1 - fadeEnd);
+    const bl = (1 - p)*7 + Math.min(3.5, d*0.4) + fadeEnd*4;
+    b.el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) scale(${sc})`;
+    b.el.style.opacity = op;
+    b.el.style.filter = bl > 0.05 ? `blur(${bl.toFixed(2)}px)` : 'none';
+  }
+
   grain.style.transform = `translate(${-Math.floor(rnd()*70)}px,${-Math.floor(rnd()*70)}px) scale(2)`;
-  const vo = t < 1.6 ? 1 - t/1.6 : t > LOOP - 1.4 ? (t - (LOOP - 1.4))/1.3 : 0;
+  const vo = t < 1.0 ? 1 - t/1.0 : t > LOOP - 1.3 ? (t - (LOOP - 1.3))/1.2 : 0;
   $('veil').style.opacity = sm(vo);
 }
 
